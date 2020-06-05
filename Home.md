@@ -58,4 +58,27 @@ public class SwaggerCodeGenConfig
   }
 }
 
+ <plugin>
+        <groupId>io.swagger.codegen.v3</groupId>
+        <artifactId>swagger-codegen-maven-plugin</artifactId>
+        <version>3.0.19</version>
+        <executions>
+          <execution>
+            <id>EnPay-Frontend</id>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+            <configuration>
+              <inputSpec>${project.basedir}/src/test/resources/swagger/swagger.json</inputSpec>
+              <language>typescript-angular</language>
+              <output>${project.basedir}/../test-frontend/src/app/services/generated</output>
+              <configOptions>
 
+              </configOptions>
+              <typeMappings>
+                <typeMapping>DateTime=string</typeMapping>
+              </typeMappings>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
